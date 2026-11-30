@@ -1,6 +1,7 @@
 # encoding: UTF-8
-# 室內設計工具箱 — 牆體 / 系統櫃 / 天花板・踢腳板・線板（單位：cm）
+# 室內設計工具箱 — 牆體 / 系統櫃 / 天花板・踢腳板・線板 / DXF 自動建模（單位：cm）
 require 'sketchup.rb'
+require_relative 'dxf_import'
 
 module IDTools
   extend self
@@ -284,6 +285,10 @@ module IDTools
         （下緣 0 = 門；下緣 > 0 = 窗）
 
       系統櫃生成在原點，正面朝南 (-Y)，生成後已選取，可直接用移動工具擺放。
+      DXF 自動建模：選 AutoCAD 匯出的 DXF（cm），依圖層
+        WALL / COLUMN / BEAM / BEAM_TEXT / WINDOW / DOOR 自動建牆、柱、樑、門楣、窗。
+        樑標註寫成「(60x80)」＝寬 60、深 80。
+
       每次生成都可以按一次 Ctrl+Z 整個復原。
     TXT
   end
@@ -293,6 +298,7 @@ module IDTools
     menu.add_item('牆體產生器') { wall_tool }
     menu.add_item('系統櫃產生器') { cabinet_tool }
     menu.add_item('天花板 / 踢腳板 / 線板') { finish_tool }
+    menu.add_item('DXF 平面圖自動建模') { DXFImport.tool }
     menu.add_separator
     menu.add_item('使用說明') { help }
     file_loaded(__FILE__)
